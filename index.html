@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IOBOR AI</title>
+<meta name="claude:search" content="Landing and download page for IOBOR AI, a local AI assistant for the terminal. Dark moon-themed design in black, blue and white with a typing terminal demo, feature cards, FAQ and one-line install commands for Windows, macOS and Linux. Similar to the Ollama download page.">
+<meta name="description" content="IOBOR AI runs on your own computer. It writes code, builds websites and documents, searches the web and speaks every language. One command to install.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#04070f;--bg2:#0a1328;--line:#16254a;--blue:#2f7bff;--sky:#8fc2ff;--txt:#eaf1ff;--mut:#8da2c8;--glow:rgba(47,123,255,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+.hero{overflow-x:clip}
+body{overflow-x:clip;background:var(--bg);color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.halo{position:absolute;left:50%;top:-260px;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(47,123,255,.28),rgba(47,123,255,.07) 60%,transparent);filter:blur(10px);z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(4,7,15,.65);border-bottom:1px solid rgba(22,37,74,.6)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em}
+.brand img{width:30px;height:30px;border-radius:8px}
+.links{display:flex;gap:26px;color:var(--mut);font-size:14px}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line);background:rgba(10,19,40,.7);transition:.2s;cursor:pointer;color:var(--txt)}
+.btn:hover{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,123,255,.12)}
+.btn.pri{background:linear-gradient(135deg,#3b86ff,#1d56d6);border-color:transparent;box-shadow:0 8px 30px var(--glow)}
+.btn.pri:hover{box-shadow:0 10px 40px rgba(47,123,255,.55)}
+.hero{position:relative;text-align:center;padding:96px 0 40px}
+.hero .logo{width:112px;height:112px;border-radius:28px;box-shadow:0 0 0 1px rgba(47,123,255,.35),0 20px 80px var(--glow);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spacing:-.03em;margin:28px 0 18px;font-weight:800}
+h1 span{background:linear-gradient(120deg,#fff 10%,var(--sky) 50%,#4f93ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:640px;margin:0 auto 34px;color:var(--mut);font-size:19px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--sky);background:rgba(10,19,40,.6);margin-bottom:8px}
+.term{max-width:820px;margin:56px auto 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(10,19,40,.9),rgba(6,11,24,.95));box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(47,123,255,.08);text-align:left;overflow:hidden}
+.term .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+
+.term .bar .tl{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.tl.r{background:#ff5f57}.tl.y{background:#febc2e}.tl.g{background:#28c840}
+.term .bar b{margin-left:8px;font-size:12px;color:var(--mut);font-weight:500}
+.term pre{padding:18px 22px 22px;font-size:13px;line-height:1.5;min-height:430px;white-space:pre;overflow-x:auto;background:#000;color:#e6efff}
+.term pre .rl{color:#1d3a66}.term pre .w{color:#fff;font-weight:700}.term pre .gr{color:#7a869c}.term pre .b{color:#4c94ff}
+.term pre .a{display:block;white-space:pre-wrap;word-break:break-word}
+@media(max-width:700px){.term pre{font-size:9.5px;padding:14px}}
+.p{color:var(--sky)}.d{color:#5f77a6}.g{color:#6ee7b7}
+.cur{display:inline-block;width:8px;height:16px;background:var(--sky);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+section{padding:96px 0 0}
+h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;text-align:center;font-weight:800}
+.lead{text-align:center;color:var(--mut);max-width:600px;margin:12px auto 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(14,26,52,.7),rgba(8,14,30,.7));transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:rgba(47,123,255,.55);box-shadow:0 18px 50px rgba(47,123,255,.12)}
+.card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(47,123,255,.14);color:var(--sky);font-size:20px;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.dl{max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(14,26,52,.85),rgba(6,11,24,.9));box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 0 1px rgba(47,123,255,.1);overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tab{flex:1;padding:16px 10px;text-align:center;font-weight:600;color:var(--mut);cursor:pointer;border:0;background:none;font-size:15px;border-bottom:2px solid transparent;transition:.2s}
+.tab:hover{color:#fff}
+.tab.on{color:#fff;border-bottom-color:var(--blue);background:rgba(47,123,255,.08)}
+.pane{padding:28px;display:none}
+.pane.on{display:block}
+.pane p{color:var(--mut);margin-bottom:14px;font-size:15px}
+.addr{padding:20px 28px 18px}
+.addr label{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.addr input{width:100%;background:#050a16;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#cfe2ff;font-size:14px;outline:none}
+.addr input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,123,255,.12)}
+.files{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.files .btn{padding:8px 14px;font-size:14px}
+.hint{color:var(--mut);font-size:13px}
+.cmd{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#050a16;border-radius:12px;padding:6px 6px 6px 16px}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;font-size:14px;color:#cfe2ff;padding:8px 0}
+.cmd button{border:0;border-radius:9px;padding:9px 14px;font-weight:600;cursor:pointer;background:rgba(47,123,255,.18);color:var(--sky);font-size:13px;transition:.2s}
+.cmd button:hover{background:var(--blue);color:#fff}
+.steps{margin-top:22px;display:grid;gap:10px;color:var(--mut);font-size:14.5px}
+.steps div{display:flex;gap:12px}
+.steps b{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(47,123,255,.18);color:var(--sky);display:grid;place-items:center;font-size:12px}
+.alt{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.alt a{color:var(--sky)}.alt a:hover{text-decoration:underline}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(10,19,40,.55);max-width:760px;margin:0 auto 10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:700px){.links{display:none}.hero{padding-top:60px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<nav><div class="wrap">
+  <a href="#top" class="brand"><img src="logo.svg" alt="">IOBOR AI</a>
+  <div class="links"><a href="#features">Features</a><a href="#download">Download</a><a href="#faq">FAQ</a></div>
+  <a href="#download" class="btn pri">Download</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="halo"></div><div class="wrap" style="position:relative">
+  <img class="logo" src="logo.svg" alt="IOBOR AI logo">
+  <h1><span>AI that thinks<br>by moonlight.</span></h1>
+  <p class="sub">IOBOR AI runs on your own computer. It writes code, builds websites and documents, searches the web with sources and speaks more than 300 languages. No account. No cloud.</p>
+  <div class="cta"><a href="#download" class="btn pri">Download for <span id="osname">your computer</span></a><a href="#features" class="btn">See what it does</a></div>
+  <div class="term">
+    <div class="bar"><i class="tl r"></i><i class="tl y"></i><i class="tl g"></i><b class="mono">iobor</b></div>
+    <pre class="mono" id="demo"></pre>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2 class="reveal">Everything in one terminal</h2>
+  <p class="lead reveal">Type <span class="mono p">/help</span> and every feature is one arrow key away.</p>
+  <div class="grid">
+    <div class="card reveal"><div class="ic">⌘</div><h3>Writes real code</h3><p>Creates files, edits them, runs commands and checks the result. Every change asks first and can be undone.</p></div>
+    <div class="card reveal"><div class="ic">◐</div><h3>Builds websites</h3><p>Ten tested project templates, plus full sites with SEO, FAQ, pricing and contact sections.</p></div>
+    <div class="card reveal"><div class="ic">▤</div><h3>Creates documents</h3><p>Word, PDF, PowerPoint, Excel, HTML and Markdown with cover pages, tables of contents and charts.</p></div>
+    <div class="card reveal"><div class="ic">◍</div><h3>Every language</h3><p>Answers in the language you write. Native system prompts for 64 languages, 300+ supported.</p></div>
+    <div class="card reveal"><div class="ic">⌕</div><h3>Web search with sources</h3><p>Reads the best pages for fresh questions such as news, prices and weather, and cites them.</p></div>
+    <div class="card reveal"><div class="ic">⎇</div><h3>Git built in</h3><p>See changes, let the AI write the commit message, or ask for a code review of your work.</p></div>
+    <div class="card reveal"><div class="ic">❒</div><h3>Your files, your answers</h3><p>Add PDFs, documents or a whole folder and IOBOR AI answers from them.</p></div>
+    <div class="card reveal"><div class="ic">☾</div><h3>Private by design</h3><p>The model runs locally with llama.cpp on your GPU or CPU. Your data stays on your machine.</p></div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <h2 class="reveal">Install with one command</h2>
+  <p class="lead reveal">Paste it in a terminal. IOBOR AI downloads, installs, puts an icon with the logo on your desktop and starts.</p>
+  <div class="dl reveal">
+    <div class="tabs" role="tablist">
+      <button class="tab" data-os="win">Windows</button>
+      <button class="tab" data-os="mac">macOS</button>
+      <button class="tab" data-os="linux">Linux</button>
+    </div>
+    <div class="pane" data-os="win">
+      <p>Open <b>PowerShell</b> and run:</p>
+      <div class="cmd"><code class="mono" data-cmd="win"></code><button>Copy</button></div>
+      <div class="steps">
+        <div><b>1</b><span>Installs to your user folder. No administrator rights needed.</span></div>
+        <div><b>2</b><span>Creates the <span class="mono p">IOBOR AI</span> icon on the desktop and in the Start menu.</span></div>
+        <div><b>3</b><span>Next time click the icon, or type <span class="mono p">iobor</span> in any terminal.</span></div>
+      </div>
+    </div>
+    <div class="pane" data-os="mac">
+      <p>Open <b>Terminal</b> and run:</p>
+      <div class="cmd"><code class="mono" data-cmd="unix"></code><button>Copy</button></div>
+      <div class="steps">
+        <div><b>1</b><span>Installs to <span class="mono p">~/.iobor-ai</span> and adds the <span class="mono p">iobor</span> command.</span></div>
+        <div><b>2</b><span>Puts the <span class="mono p">IOBOR AI</span> app with the logo on your desktop. Double-click opens Terminal with IOBOR AI.</span></div>
+        <div><b>3</b><span>If macOS asks, allow it in System Settings → Privacy &amp; Security.</span></div>
+      </div>
+    </div>
+    <div class="pane" data-os="linux">
+      <p>Open a terminal and run:</p>
+      <div class="cmd"><code class="mono" data-cmd="unix"></code><button>Copy</button></div>
+      <div class="steps">
+        <div><b>1</b><span>Installs to <span class="mono p">~/.iobor-ai</span> and adds the <span class="mono p">iobor</span> command.</span></div>
+        <div><b>2</b><span>Creates a desktop icon and an app menu entry with the logo that opens a terminal with IOBOR AI.</span></div>
+        <div><b>3</b><span>If the icon shows a lock, right-click it and choose Allow Launching.</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 class="reveal" style="margin-bottom:40px">Questions</h2>
+  <details class="reveal"><summary>Is it free and private?</summary><p>Yes. The model runs on your computer, so your chats and files never leave it. Web search is used only when you ask for it or when a question needs fresh information.</p></details>
+  <details class="reveal"><summary>What hardware do I need?</summary><p>A normal PC works. With an NVIDIA or Vulkan GPU it is much faster. IOBOR AI measures its real speed at start and suggests a faster model if yours is slow.</p></details>
+  <details class="reveal"><summary>How do I start it again?</summary><p>Click the IOBOR AI icon on your desktop, or type <span class="mono p">iobor</span> in a terminal. Type <span class="mono p">/help</span> for the menu.</p></details>
+  <details class="reveal"><summary>How do I update or uninstall?</summary><p>Run the install command again to update; your data stays. To uninstall, delete the IOBOR AI folder and the desktop icon.</p></details>
+</div></section>
+
+<footer><div class="wrap"><span class="brand"><img src="logo.svg" alt="">IOBOR AI</span><span>AI that thinks by moonlight</span></div></footer>
+
+<script>
+(function(){
+  var base='https://raw.githubusercontent.com/XADAN-900/IOBOR-AI/main';
+  var CW='irm '+base+'/install.ps1 | iex',CU='curl -fsSL '+base+'/install.sh | sh';
+  document.querySelectorAll('[data-cmd]').forEach(function(e){e.textContent=e.dataset.cmd==='win'?CW:CU});
+  document.querySelectorAll('.cmd button').forEach(function(b){b.onclick=function(){
+    var t=b.previousElementSibling.textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){
+      var r=document.createRange();r.selectNodeContents(b.previousElementSibling);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(e){}
+    });b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}});
+  var ua=navigator.userAgent,os=/Windows/i.test(ua)?'win':/Mac/i.test(ua)&&!/iPhone|iPad/i.test(ua)?'mac':'linux';
+  var names={win:'Windows',mac:'macOS',linux:'Linux'};
+  document.getElementById('osname').textContent=names[os];
+  function show(o){document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.os===o)});
+    document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.dataset.os===o)})}
+  document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){show(t.dataset.os)}});show(os);
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+  // stars
+  var cv=document.getElementById('stars'),cx=cv.getContext('2d'),S=[],W,H;
+  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;S=[];for(var i=0;i<Math.min(140,W*H/9000);i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:.4+Math.random()})}
+  rs();addEventListener('resize',rs);
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function fr(t){cx.clearRect(0,0,W,H);S.forEach(function(s){cx.globalAlpha=.25+.55*(.5+.5*Math.sin(t/900*s.s+s.p));cx.fillStyle='#bcd7ff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()});if(!still)requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);
+  // terminal demo: mirrors the real IOBOR AI terminal
+  var el=document.getElementById('demo');
+  var MOON=["   ▄▄███▀ "," ▄███▀    ","████      ","████      "," ▀███▄    ","   ▀▀███▄ "];
+  var MC=["#ffffff","#f3f7ff","#e6efff","#d9e7ff","#c6dbff","#b3cfff"];
+  var BC=["#d6e8ff","#a8cdff","#78b2ff","#4c94ff","#2f7af0","#1d5cd0"];
+  var WC=["#ffffff","#f5f8ff","#e9f0ff","#dbe6ff","#cbdcff","#b8cff8"];
+  var IO=["██╗ ██████╗ ██████╗  ██████╗ ██████╗ ","██║██╔═══██╗██╔══██╗██╔═══██╗██╔══██╗","██║██║   ██║██████╔╝██║   ██║██████╔╝","██║██║   ██║██╔══██╗██║   ██║██╔══██╗","██║╚██████╔╝██████╔╝╚██████╔╝██║  ██║","╚═╝ ╚═════╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝"];
+  var AI=[" █████╗ ██╗","██╔══██╗██║","███████║██║","██╔══██║██║","██║  ██║██║","╚═╝  ╚═╝╚═╝"];
+  var ST=["  ✦","","    ✦","","  ✦",""];
+  function c(col,t){return '<span style="color:'+col+';font-weight:700">'+t+'</span>'}
+  var logo='\n<span style="display:inline-block;line-height:1.02;font-family:DejaVu Sans Mono,Menlo,Consolas,monospace">';
+  for(var i=0;i<6;i++)logo+='  '+c(MC[i],MOON[i])+'  '+c(BC[i],IO[i])+'    '+c(WC[i],AI[i])+'<span style="color:#9cc0ff">'+ST[i]+'</span>'+(i<5?'\n':'</span>\n');
+  logo+='\n  <span class="w">☾ AI THAT THINKS BY MOONLIGHT</span>\n';
+  logo+='<span class="rl">  '+new Array(71).join('─')+'</span>\n\n';
+  var rule='<span class="rl">'+new Array(79).join('─')+'</span>';
+  var status='<span class="gr">Gemma 4 E4B (4-bit) · GPU · 38.2 tok/s</span>\n\n'+rule+'\n';
+  var P='<span class="b">&gt;</span> ';
+  var steps=[
+   {h:logo+status,t:0},
+   {h:P,type:'build a website for my coffee shop with a menu and a contact form',t:500},
+   {h:'\n<span class="gr">✦ skill: website-builder</span>\n\n<span class="a">I will create the project with a menu section, opening hours, a contact form and a map.</span>\n',t:600},
+   {h:'<span style="color:#6ee7b7">✓</span> write  <span class="b">coffee-shop/index.html</span>\n<span style="color:#6ee7b7">✓</span> write  <span class="b">coffee-shop/style.css</span>\n<span style="color:#6ee7b7">✓</span> write  <span class="b">coffee-shop/script.js</span>\n<span style="color:#6ee7b7">✓</span> checked: HTML valid, 0 broken links\n',t:700},
+   {h:'\n<span class="gr">7.4s · 38.2 tok/s</span>\n\n'+rule+'\n',t:700},
+   {h:P,type:'now make a PDF menu for it in French',t:500},
+   {h:'\n<span class="gr">🌐 Français</span>\n<span style="color:#6ee7b7">✓</span> pdf  <span class="b">coffee-shop/menu_fr.pdf</span>  <span class="gr">· 3 pages</span>\n\n<span class="gr">5.1s · 37.9 tok/s</span>\n\n'+rule+'\n',t:600},
+   {h:P,type:'/help',t:500},
+   {h:'\n  <span style="color:#8fb8ff">☾ IOBOR AI</span>\n\n  <span class="b">❯</span> Chat             <span class="gr">mode, deep thinking, translate, retry</span>\n    Create           <span class="gr">projects, websites, documents, save code</span>\n    Web &amp; knowledge  <span class="gr">web search, answer from your files</span>\n    Memory           <span class="gr">what IOBOR AI remembers about you</span>\n    Settings         <span class="gr">language · model · creativity · length</span>\n',t:0}
+  ];
+  var out='';
+  function draw(x){el.innerHTML=out+(x||'')+'<span class="cur"></span>';el.scrollTop=el.scrollHeight}
+  function run(i){
+    if(i>=steps.length){draw();return}
+    var st=steps[i];
+    if(st.type&&!still){var k=0;(function ty(){draw(st.h+st.type.slice(0,k));if(k++<st.type.length)setTimeout(ty,26);else{out+=st.h+st.type+'\n';setTimeout(function(){run(i+1)},st.t)}})()}
+    else{out+=st.h+(st.type?st.type+'\n':'');draw();setTimeout(function(){run(i+1)},still?0:st.t)}
+  }
+  run(0);
+})();
+</script>
+</body>
+</html>
