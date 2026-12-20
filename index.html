@@ -55,6 +55,7 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;text-align:center;font-w
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(14,26,52,.7),rgba(8,14,30,.7));transition:.25s;position:relative;overflow:hidden}
 .card:hover{transform:translateY(-4px);border-color:rgba(47,123,255,.55);box-shadow:0 18px 50px rgba(47,123,255,.12)}
+.si{width:22px;height:22px}
 .card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(47,123,255,.14);color:var(--sky);font-size:20px;margin-bottom:14px}
 .card h3{font-size:18px;margin-bottom:6px}
 .card p{color:var(--mut);font-size:15px}
@@ -86,6 +87,11 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;text-align:center;font-w
 .chip{padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(10,19,40,.7);color:var(--txt);font-size:15px;transition:.2s}
 .chip:hover{border-color:var(--blue);color:#fff;transform:translateY(-2px)}
 .chip.more{color:var(--sky);border-style:dashed}
+.how-q{text-align:center;margin-top:26px}
+.how-q .btn svg{width:20px;height:20px;color:var(--sky)}
+.qfab{position:fixed;right:22px;bottom:22px;z-index:40;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#3b86ff,#1d56d6);box-shadow:0 10px 34px var(--glow),0 0 0 1px rgba(255,255,255,.12);transition:.2s}
+.qfab:hover{transform:translateY(-3px) scale(1.05)}
+.qfab svg{width:26px;height:26px}
 .how4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .how4 .card{height:100%}
 @media(max-width:700px){.how4{grid-template-columns:repeat(2,1fr);gap:12px}.how4 .card{padding:18px}.how4 .card h3{font-size:16px}.how4 .card p{font-size:14px}}
@@ -132,18 +138,18 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0 28px;colo
   <h2 class="reveal">Everything in one terminal</h2>
   <p class="lead reveal">Type <span class="mono p">/help</span> and every feature is one arrow key away.</p>
   <div class="grid">
-    <div class="card reveal"><div class="ic">⌘</div><h3>Writes real code</h3><p>Creates files, edits them, runs commands and checks the result. Every change asks first and can be undone.</p></div>
-    <div class="card reveal"><div class="ic">◐</div><h3>Builds websites</h3><p>Ten tested project templates, plus full sites with SEO, FAQ, pricing and contact sections.</p></div>
-    <div class="card reveal"><div class="ic">▤</div><h3>Creates documents</h3><p>Word, PDF, PowerPoint, Excel, HTML and Markdown with cover pages, tables of contents and charts.</p></div>
-    <div class="card reveal"><div class="ic">◍</div><h3>Every language</h3><p>Answers in the language you write. Native system prompts for 64 languages, 300+ supported.</p></div>
-    <div class="card reveal"><div class="ic">⌕</div><h3>Web search with sources</h3><p>Reads the best pages for fresh questions such as news, prices and weather, and cites them.</p></div>
-    <div class="card reveal"><div class="ic">⎇</div><h3>Git built in</h3><p>See changes, let the AI write the commit message, or ask for a code review of your work.</p></div>
-    <div class="card reveal"><div class="ic">❒</div><h3>Your files, your answers</h3><p>Add PDFs, documents or a whole folder and IOBOR AI answers from them.</p></div>
-    <div class="card reveal"><div class="ic">☾</div><h3>Private by design</h3><p>The model runs locally with llama.cpp on your GPU or CPU. Your data stays on your machine.</p></div>
-    <div class="card reveal"><div class="ic">♪</div><h3>Voice in and out</h3><p>Reads answers aloud in the language of the answer, and listens through your microphone.</p></div>
-    <div class="card reveal"><div class="ic">✎</div><h3>Remembers you</h3><p>Keeps notes you ask it to remember and project notes in IOBOR.md, so you do not repeat yourself.</p></div>
-    <div class="card reveal"><div class="ic">◈</div><h3>Modes for every job</h3><p>Normal, coder, teacher, writer, analyst, translator and more. One keystroke to switch.</p></div>
-    <div class="card reveal"><div class="ic">⚡</div><h3>Checks its own speed</h3><p>Measures real speed at start and offers a faster model if yours is slow on this computer.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></div><h3>Writes real code</h3><p>Creates files, edits them, runs commands and checks the result. Every change asks first and can be undone.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Builds websites</h3><p>Ten tested project templates, plus full sites with SEO, FAQ, pricing and contact sections.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div><h3>Creates documents</h3><p>Word, PDF, PowerPoint, Excel, HTML and Markdown with cover pages, tables of contents and charts.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M12 5c-1 4-4 7-8 9M13 20l4-9 4 9M14.5 17h5"/></svg></div><h3>Every language</h3><p>Answers in the language you write. Native system prompts for 64 languages, 300+ supported.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div><h3>Web search with sources</h3><p>Reads the best pages for fresh questions such as news, prices and weather, and cites them.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 4-6 3-10 6"/></svg></div><h3>Git built in</h3><p>See changes, let the AI write the commit message, or ask for a code review of your work.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><h3>Your files, your answers</h3><p>Add PDFs, documents or a whole folder and IOBOR AI answers from them.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>Private by design</h3><p>The model runs locally with llama.cpp on your GPU or CPU. Your data stays on your machine.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><h3>Voice in and out</h3><p>Reads answers aloud in the language of the answer, and listens through your microphone.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><h3>Remembers you</h3><p>Keeps notes you ask it to remember and project notes in IOBOR.md, so you do not repeat yourself.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div><h3>Modes for every job</h3><p>Normal, coder, teacher, writer, analyst, translator and more. One keystroke to switch.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-5"/></svg></div><h3>Checks its own speed</h3><p>Measures real speed at start and offers a faster model if yours is slow on this computer.</p></div>
   </div>
 </div></section>
 
@@ -162,6 +168,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0 28px;colo
     <div class="card reveal"><div class="ic">3</div><h3>Just write</h3><p>Ask in your own language. Type <span class="mono p">/help</span> for the menu with every feature.</p></div>
     <div class="card reveal"><div class="ic">4</div><h3>Approve</h3><p>You see each file and command before it runs. Results land in your folder.</p></div>
   </div>
+  <div class="how-q reveal"><a class="btn" href="#faq"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17.2v.1"/></svg>Have questions? Read the FAQ</a></div>
 </div></section>
 
 <section id="download"><div class="wrap">
@@ -224,6 +231,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0 28px;colo
   </div>
 </div></section>
 
+<a href="#faq" class="qfab" aria-label="Questions and answers" title="Questions"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17.2v.1"/></svg></a>
+
 <footer><div class="wrap fgrid">
   <div class="fbrand"><span class="brand"><img src="logo.svg" alt="">IOBOR AI</span><p>AI that thinks by moonlight. Runs on your own computer.</p></div>
   <div><h4>Product</h4><a href="#features">Features</a><a href="#languages">Languages</a><a href="#how">How it works</a></div>
@@ -281,7 +290,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0 28px;colo
    {h:'<span style="color:#6ee7b7">✓</span> write  <span class="b">coffee-shop/index.html</span>\n<span style="color:#6ee7b7">✓</span> write  <span class="b">coffee-shop/style.css</span>\n<span style="color:#6ee7b7">✓</span> write  <span class="b">coffee-shop/script.js</span>\n<span style="color:#6ee7b7">✓</span> checked: HTML valid, 0 broken links\n',t:700},
    {h:'\n<span class="gr">7.4s · 38.2 tok/s</span>\n\n'+rule+'\n',t:700},
    {h:P,type:'now make a PDF menu for it in French',t:500},
-   {h:'\n<span class="gr">🌐 Français</span>\n<span style="color:#6ee7b7">✓</span> pdf  <span class="b">coffee-shop/menu_fr.pdf</span>  <span class="gr">· 3 pages</span>\n\n<span class="gr">5.1s · 37.9 tok/s</span>\n\n'+rule+'\n',t:600},
+   {h:'\n<span class="gr">Français</span>\n<span style="color:#6ee7b7">✓</span> pdf  <span class="b">coffee-shop/menu_fr.pdf</span>  <span class="gr">· 3 pages</span>\n\n<span class="gr">5.1s · 37.9 tok/s</span>\n\n'+rule+'\n',t:600},
    {h:P,type:'/help',t:500},
    {h:'\n  <span style="color:#8fb8ff">☾ IOBOR AI</span>\n\n  <span class="b">❯</span> Chat             <span class="gr">mode, deep thinking, translate, retry</span>\n    Create           <span class="gr">projects, websites, documents, save code</span>\n    Web &amp; knowledge  <span class="gr">web search, answer from your files</span>\n    Memory           <span class="gr">what IOBOR AI remembers about you</span>\n    Settings         <span class="gr">language · model · creativity · length</span>\n',t:0}
   ];
