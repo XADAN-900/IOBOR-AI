@@ -86,12 +86,23 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;text-align:center;font-w
 .chip{padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(10,19,40,.7);color:var(--txt);font-size:15px;transition:.2s}
 .chip:hover{border-color:var(--blue);color:#fff;transform:translateY(-2px)}
 .chip.more{color:var(--sky);border-style:dashed}
+.how4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.how4 .card{height:100%}
+@media(max-width:700px){.how4{grid-template-columns:repeat(2,1fr);gap:12px}.how4 .card{padding:18px}.how4 .card h3{font-size:16px}.how4 .card p{font-size:14px}}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(10,19,40,.55);max-width:760px;margin:0 auto 10px}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--mut);margin-top:10px;font-size:15px}
-footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0 28px;color:var(--mut);font-size:14px;background:linear-gradient(180deg,transparent,rgba(10,19,40,.5))}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.fgrid h4{color:#fff;font-size:14px;margin-bottom:10px}
+.fgrid a{display:block;padding:3px 0;color:var(--mut)}.fgrid a:hover{color:#fff}
+.fbrand p{margin-top:10px;max-width:300px}
+.fcopy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;font-size:13px}
+.final{text-align:center;padding:56px 24px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(closest-side at 50% 0,rgba(47,123,255,.22),transparent),linear-gradient(180deg,rgba(14,26,52,.85),rgba(6,11,24,.9));box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.final .flogo{width:72px;height:72px;border-radius:18px;box-shadow:0 12px 50px var(--glow);margin-bottom:18px}
+.final h2{margin-bottom:12px}.final p{color:var(--mut);max-width:520px;margin:0 auto 26px}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:700px){.links{display:none}.hero{padding-top:60px}}
@@ -144,11 +155,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <section id="how"><div class="wrap">
   <h2 class="reveal">How it works</h2>
-  <p class="lead reveal">Three steps from nothing to your first project.</p>
-  <div class="grid">
-    <div class="card reveal"><div class="ic">1</div><h3>Install</h3><p>Paste one command in a terminal. IOBOR AI installs itself and puts an icon on your desktop.</p></div>
-    <div class="card reveal"><div class="ic">2</div><h3>Just write</h3><p>Ask for anything in your own language. Type <span class="mono p">/help</span> to open the menu with every feature.</p></div>
-    <div class="card reveal"><div class="ic">3</div><h3>Approve and get results</h3><p>You see each file and command before it runs. Websites, documents and code land in your folder.</p></div>
+  <p class="lead reveal">Four steps from nothing to your first project.</p>
+  <div class="how4">
+    <div class="card reveal"><div class="ic">1</div><h3>Install</h3><p>Paste one command in a terminal. It installs itself and puts an icon on your desktop.</p></div>
+    <div class="card reveal"><div class="ic">2</div><h3>Open</h3><p>Click the IOBOR AI icon, or type <span class="mono p">iobor</span> in any terminal.</p></div>
+    <div class="card reveal"><div class="ic">3</div><h3>Just write</h3><p>Ask in your own language. Type <span class="mono p">/help</span> for the menu with every feature.</p></div>
+    <div class="card reveal"><div class="ic">4</div><h3>Approve</h3><p>You see each file and command before it runs. Results land in your folder.</p></div>
   </div>
 </div></section>
 
@@ -203,7 +215,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <details class="reveal"><summary>Which models does it run?</summary><p>GGUF models through llama.cpp, with the Gemma 4 family as the default. It picks one that fits your computer, and you can switch in Settings → Model.</p></details>
 </div></section>
 
-<footer><div class="wrap"><span class="brand"><img src="logo.svg" alt="">IOBOR AI</span><span>AI that thinks by moonlight</span></div></footer>
+<section id="start"><div class="wrap">
+  <div class="final reveal">
+    <img src="logo.svg" alt="" class="flogo">
+    <h2>Ready when you are</h2>
+    <p>One command. A moonlit terminal that writes code, builds sites and documents, and speaks your language.</p>
+    <div class="cta"><a href="#download" class="btn pri">Install IOBOR AI</a><a href="https://github.com/XADAN-900/IOBOR-AI" class="btn">View the repository</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap fgrid">
+  <div class="fbrand"><span class="brand"><img src="logo.svg" alt="">IOBOR AI</span><p>AI that thinks by moonlight. Runs on your own computer.</p></div>
+  <div><h4>Product</h4><a href="#features">Features</a><a href="#languages">Languages</a><a href="#how">How it works</a></div>
+  <div><h4>Get it</h4><a href="#download">Install</a><a href="#faq">FAQ</a><a href="https://github.com/XADAN-900/IOBOR-AI">Repository</a></div>
+  <div class="fcopy">© 2026 IOBOR AI</div>
+</div></footer>
 
 <script>
 (function(){
