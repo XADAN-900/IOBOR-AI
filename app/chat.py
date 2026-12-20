@@ -366,6 +366,7 @@ def banner(bilgi, kok=""):
     console.print(f"[grey50]{bilgi}[/grey50]")
     if _durum_satiri():
         console.print(f"[grey50]{_durum_satiri()}[/grey50]")
+    console.print("[grey50]Type [bold #4c94ff]/help[/bold #4c94ff] for commands and the menu.[/grey50]")
     console.print()
 
 
