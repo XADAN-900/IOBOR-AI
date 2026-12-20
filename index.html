@@ -82,6 +82,10 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;text-align:center;font-w
 .steps b{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(47,123,255,.18);color:var(--sky);display:grid;place-items:center;font-size:12px}
 .alt{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 28px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 .alt a{color:var(--sky)}.alt a:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;margin:0 auto}
+.chip{padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(10,19,40,.7);color:var(--txt);font-size:15px;transition:.2s}
+.chip:hover{border-color:var(--blue);color:#fff;transform:translateY(-2px)}
+.chip.more{color:var(--sky);border-style:dashed}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(10,19,40,.55);max-width:760px;margin:0 auto 10px}
 summary{cursor:pointer;font-weight:600}
@@ -98,7 +102,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <canvas id="stars"></canvas>
 <nav><div class="wrap">
   <a href="#top" class="brand"><img src="logo.svg" alt="">IOBOR AI</a>
-  <div class="links"><a href="#features">Features</a><a href="#download">Download</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a><a href="#faq">FAQ</a></div>
   <a href="#download" class="btn pri">Download</a>
 </div></nav>
 
@@ -125,6 +129,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="card reveal"><div class="ic">⎇</div><h3>Git built in</h3><p>See changes, let the AI write the commit message, or ask for a code review of your work.</p></div>
     <div class="card reveal"><div class="ic">❒</div><h3>Your files, your answers</h3><p>Add PDFs, documents or a whole folder and IOBOR AI answers from them.</p></div>
     <div class="card reveal"><div class="ic">☾</div><h3>Private by design</h3><p>The model runs locally with llama.cpp on your GPU or CPU. Your data stays on your machine.</p></div>
+    <div class="card reveal"><div class="ic">♪</div><h3>Voice in and out</h3><p>Reads answers aloud in the language of the answer, and listens through your microphone.</p></div>
+    <div class="card reveal"><div class="ic">✎</div><h3>Remembers you</h3><p>Keeps notes you ask it to remember and project notes in IOBOR.md, so you do not repeat yourself.</p></div>
+    <div class="card reveal"><div class="ic">◈</div><h3>Modes for every job</h3><p>Normal, coder, teacher, writer, analyst, translator and more. One keystroke to switch.</p></div>
+    <div class="card reveal"><div class="ic">⚡</div><h3>Checks its own speed</h3><p>Measures real speed at start and offers a faster model if yours is slow on this computer.</p></div>
+  </div>
+</div></section>
+
+<section id="languages"><div class="wrap">
+  <h2 class="reveal">Speaks your language</h2>
+  <p class="lead reveal">Write in any language and it answers in the same one. Here are just a few of the 300+.</p>
+  <div class="chips reveal"><span class="chip">English</span><span class="chip">Türkçe</span><span class="chip">Deutsch</span><span class="chip">Français</span><span class="chip">Español</span><span class="chip">Italiano</span><span class="chip">Português</span><span class="chip">Nederlands</span><span class="chip">Polski</span><span class="chip">Русский</span><span class="chip">Українська</span><span class="chip">العربية</span><span class="chip">فارسی</span><span class="chip">עברית</span><span class="chip">हिन्दी</span><span class="chip">বাংলা</span><span class="chip">中文</span><span class="chip">日本語</span><span class="chip">한국어</span><span class="chip">Tiếng Việt</span><span class="chip">ไทย</span><span class="chip">Bahasa Indonesia</span><span class="chip">Ελληνικά</span><span class="chip">Svenska</span><span class="chip">Suomi</span><span class="chip">Čeština</span><span class="chip">Magyar</span><span class="chip">Română</span><span class="chip more">+ 270 more</span></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2 class="reveal">How it works</h2>
+  <p class="lead reveal">Three steps from nothing to your first project.</p>
+  <div class="grid">
+    <div class="card reveal"><div class="ic">1</div><h3>Install</h3><p>Paste one command in a terminal. IOBOR AI installs itself and puts an icon on your desktop.</p></div>
+    <div class="card reveal"><div class="ic">2</div><h3>Just write</h3><p>Ask for anything in your own language. Type <span class="mono p">/help</span> to open the menu with every feature.</p></div>
+    <div class="card reveal"><div class="ic">3</div><h3>Approve and get results</h3><p>You see each file and command before it runs. Websites, documents and code land in your folder.</p></div>
   </div>
 </div></section>
 
@@ -173,6 +197,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <details class="reveal"><summary>What hardware do I need?</summary><p>A normal PC works. With an NVIDIA or Vulkan GPU it is much faster. IOBOR AI measures its real speed at start and suggests a faster model if yours is slow.</p></details>
   <details class="reveal"><summary>How do I start it again?</summary><p>Click the IOBOR AI icon on your desktop, or type <span class="mono p">iobor</span> in a terminal. Type <span class="mono p">/help</span> for the menu.</p></details>
   <details class="reveal"><summary>How do I update or uninstall?</summary><p>Run the install command again to update; your data stays. To uninstall, delete the IOBOR AI folder and the desktop icon.</p></details>
+  <details class="reveal"><summary>Does it work offline?</summary><p>Yes, once the model is downloaded. Only web search needs the internet.</p></details>
+  <details class="reveal"><summary>Will it change my files without asking?</summary><p>No. Every file change and every command asks first, and <span class="mono p">/undo</span> restores the files from the last task.</p></details>
+  <details class="reveal"><summary>Which languages does it speak?</summary><p>It answers in the language you write, with more than 300 languages supported. You can also pick one in Settings → Language.</p></details>
+  <details class="reveal"><summary>Which models does it run?</summary><p>GGUF models through llama.cpp, with the Gemma 4 family as the default. It picks one that fits your computer, and you can switch in Settings → Model.</p></details>
 </div></section>
 
 <footer><div class="wrap"><span class="brand"><img src="logo.svg" alt="">IOBOR AI</span><span>AI that thinks by moonlight</span></div></footer>
