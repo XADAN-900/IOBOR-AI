@@ -87,13 +87,12 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;text-align:center;font-w
 .chip{padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(10,19,40,.7);color:var(--txt);font-size:15px;transition:.2s}
 .chip:hover{border-color:var(--blue);color:#fff;transform:translateY(-2px)}
 .chip.more{color:var(--sky);border-style:dashed}
-.how-q{text-align:center;margin-top:26px}
-.how-q .btn svg{width:20px;height:20px;color:var(--sky)}
-.qfab{position:fixed;right:22px;bottom:22px;z-index:40;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#3b86ff,#1d56d6);box-shadow:0 10px 34px var(--glow),0 0 0 1px rgba(255,255,255,.12);transition:.2s}
-.qfab:hover{transform:translateY(-3px) scale(1.05)}
-.qfab svg{width:26px;height:26px}
 .how4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.how4 .card{height:100%}
+.how4 .card{height:100%;display:flex;flex-direction:column;padding:22px 20px}
+.how4 .card .ic{font-weight:700;font-size:18px;margin-bottom:16px}
+.how4 .card h3{margin-bottom:8px}
+.how4 .card p{line-height:1.55}
+@media(max-width:980px){.how4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.how4{grid-template-columns:repeat(2,1fr);gap:12px}.how4 .card{padding:18px}.how4 .card h3{font-size:16px}.how4 .card p{font-size:14px}}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(10,19,40,.55);max-width:760px;margin:0 auto 10px}
@@ -111,7 +110,14 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0 28px;colo
 @media(max-width:700px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:700px){.links{display:none}.hero{padding-top:60px}}
+.navr{display:flex;align-items:center;gap:10px}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(10,19,40,.7);color:#fff;cursor:pointer;place-items:center}
+.burger svg{width:22px;height:22px}
+@media(max-width:700px){.burger{display:grid}.hero{padding-top:60px}
+.links{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;padding:8px 24px 14px;background:rgba(4,7,15,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font-size:16px}
+.links a{padding:14px 0;border-bottom:1px solid rgba(22,37,74,.5);color:var(--txt)}
+.links a:last-child{border-bottom:0}
+nav.open .links{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -119,8 +125,9 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0 28px;colo
 <canvas id="stars"></canvas>
 <nav><div class="wrap">
   <a href="#top" class="brand"><img src="logo.svg" alt="">IOBOR AI</a>
-  <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a><a href="#faq">FAQ</a></div>
-  <a href="#download" class="btn pri">Download</a>
+  <div class="links" id="links"><a href="#features">Features</a><a href="#how">How it works?</a><a href="#download">Download</a><a href="#faq">FAQ</a></div>
+  <div class="navr"><a href="#download" class="btn pri">Download</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="halo"></div><div class="wrap" style="position:relative">
@@ -168,7 +175,6 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0 28px;colo
     <div class="card reveal"><div class="ic">3</div><h3>Just write</h3><p>Ask in your own language. Type <span class="mono p">/help</span> for the menu with every feature.</p></div>
     <div class="card reveal"><div class="ic">4</div><h3>Approve</h3><p>You see each file and command before it runs. Results land in your folder.</p></div>
   </div>
-  <div class="how-q reveal"><a class="btn" href="#faq"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17.2v.1"/></svg>Have questions? Read the FAQ</a></div>
 </div></section>
 
 <section id="download"><div class="wrap">
@@ -231,16 +237,15 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:48px 0 28px;colo
   </div>
 </div></section>
 
-<a href="#faq" class="qfab" aria-label="Questions and answers" title="Questions"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17.2v.1"/></svg></a>
-
 <footer><div class="wrap fgrid">
   <div class="fbrand"><span class="brand"><img src="logo.svg" alt="">IOBOR AI</span><p>AI that thinks by moonlight. Runs on your own computer.</p></div>
-  <div><h4>Product</h4><a href="#features">Features</a><a href="#languages">Languages</a><a href="#how">How it works</a></div>
+  <div><h4>Product</h4><a href="#features">Features</a><a href="#languages">Languages</a><a href="#how">How it works?</a></div>
   <div><h4>Get it</h4><a href="#download">Install</a><a href="#faq">FAQ</a><a href="https://github.com/XADAN-900/IOBOR-AI">Repository</a></div>
   <div class="fcopy">© 2026 IOBOR AI</div>
 </div></footer>
 
 <script>
+(function(){var n=document.querySelector("nav"),b=document.getElementById("burger");if(!b)return;function c(){n.classList.remove("open");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});document.querySelectorAll("#links a").forEach(function(a){a.addEventListener("click",c)});window.addEventListener("resize",function(){if(innerWidth>700)c()})})();
 (function(){
   var base='https://raw.githubusercontent.com/XADAN-900/IOBOR-AI/main';
   var CW='irm '+base+'/install.ps1 | iex',CU='curl -fsSL '+base+'/install.sh | sh';
