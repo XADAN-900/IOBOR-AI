@@ -1685,8 +1685,6 @@ def baslat(dosya, cihaz, bellek_gb, bilgi="", model_ad="", kok_dizin=".", vram_g
             yeni_dil = sesli_dil
         else:
             yeni_dil = dil.belirle(g, aktif_dil)
-        if yeni_dil != aktif_dil:
-            console.print(f"[grey58]🌐 {dil.ad(yeni_dil)}[/grey58]")
         aktif_dil = oturum.dil = yeni_dil
         oturum.yedek.yeni_grup()
         if not elle and hazir_icerik is None:
