@@ -15,13 +15,13 @@ def _g4(ad, etiket, repo, disk, **bellek):
 
 
 MODELLER = [
-    _g4("orion", "IOBOR Orion 26B", "unsloth/gemma-4-26B-A4B-it-GGUF", 17.0, cuda=22.0, mps=20.0),
-    _g4("atlas", "IOBOR Atlas 12B", "unsloth/gemma-4-12b-it-GGUF", 7.1, cuda=11.0, mps=14.0),
-    _g4("vega", "IOBOR Vega E4B", "unsloth/gemma-4-E4B-it-GGUF", 5.0, cuda=7.5, mps=8.0, cpu=9.0),
-    _g4("lyra", "IOBOR Lyra E2B", "unsloth/gemma-4-E2B-it-GGUF", 3.1, cuda=3.8, mps=5.0, cpu=4.0, hybrid=4.0),
+    _g4("orion", "IOBOR Orion", "unsloth/gemma-4-26B-A4B-it-GGUF", 17.0, cuda=22.0, mps=20.0),
+    _g4("atlas", "IOBOR Atlas", "unsloth/gemma-4-12b-it-GGUF", 7.1, cuda=11.0, mps=14.0),
+    _g4("vega", "IOBOR Vega", "unsloth/gemma-4-E4B-it-GGUF", 5.0, cuda=7.5, mps=8.0, cpu=9.0),
+    _g4("lyra", "IOBOR Lyra", "unsloth/gemma-4-E2B-it-GGUF", 3.1, cuda=3.8, mps=5.0, cpu=4.0, hybrid=4.0),
     dict(
         ad="anka",
-        etiket="IOBOR Anka 8B",
+        etiket="IOBOR Anka",
         repo="bartowski/Trendyol-LLM-8b-chat-v2.0-GGUF",
         disk=4.9,
         bellek={"cuda": 7.5, "mps": 11.0},
@@ -29,7 +29,7 @@ MODELLER = [
     ),
     dict(
         ad="sirius",
-        etiket="IOBOR Sirius 7B",
+        etiket="IOBOR Sirius",
         repo="bartowski/Qwen2.5-7B-Instruct-GGUF",
         disk=4.7,
         bellek={"cuda": 7.5, "mps": 11.0},
@@ -37,7 +37,7 @@ MODELLER = [
     ),
     dict(
         ad="toros",
-        etiket="IOBOR Toros 9B",
+        etiket="IOBOR Toros",
         repo="DevQuasar/ytu-ce-cosmos.Turkish-Gemma-9b-v0.1-GGUF",
         disk=5.8,
         bellek={"cuda": 8.0, "mps": 12.0},
@@ -45,21 +45,21 @@ MODELLER = [
     ),
     dict(
         ad="comet",
-        etiket="IOBOR Comet 4B",
+        etiket="IOBOR Comet",
         repo="unsloth/Qwen3-4B-Instruct-2507-GGUF",
         disk=2.5,
         bellek={"cuda": 3.5, "mps": 5.0, "cpu": 5.0, "hybrid": 5.0},
     ),
     dict(
         ad="astra",
-        etiket="IOBOR Astra 4B",
+        etiket="IOBOR Astra",
         repo="bartowski/google_gemma-3-4b-it-GGUF",
         disk=2.5,
         bellek={"cuda": 3.5, "mps": 5.0, "cpu": 5.0, "hybrid": 5.0},
     ),
     dict(
         ad="pulsar",
-        etiket="IOBOR Pulsar 3B",
+        etiket="IOBOR Pulsar",
         repo="Qwen/Qwen2.5-3B-Instruct-GGUF",
         disk=2.0,
         bellek={"cuda": 2.8, "mps": 4.0, "cpu": 3.8, "hybrid": 3.8},
@@ -67,7 +67,7 @@ MODELLER = [
     # Özel Türkçe / Kod modelleri (--model veya /model ile seçilebilir)
     dict(
         ad="marmara",
-        etiket="IOBOR Marmara 3B",
+        etiket="IOBOR Marmara",
         repo="AlienTurk/Turkish-Asistant-gguf",
         disk=2.0,
         bellek={"cuda": 2.8, "mps": 4.0, "cpu": 3.8, "hybrid": 3.8},
@@ -75,7 +75,7 @@ MODELLER = [
     ),
     dict(
         ad="kodex",
-        etiket="IOBOR Kodex 7B",
+        etiket="IOBOR Kodex",
         repo="bartowski/Qwen2.5-Coder-7B-Instruct-GGUF",
         disk=4.7,
         bellek={"cuda": 7.5, "mps": 11.0, "cpu": 9.0, "hybrid": 9.0},
@@ -83,7 +83,7 @@ MODELLER = [
     ),
     dict(
         ad="kodex_mini",
-        etiket="IOBOR Kodex Mini 3B",
+        etiket="IOBOR Kodex Mini",
         repo="Qwen/Qwen2.5-Coder-3B-Instruct-GGUF",
         disk=2.0,
         bellek={"cuda": 2.8, "mps": 4.0, "cpu": 3.8, "hybrid": 3.8},
@@ -92,14 +92,14 @@ MODELLER = [
     # Çok düşük bellekli cihazlar (< 4 GB RAM) için son çare
     dict(
         ad="mikro",
-        etiket="IOBOR Mikro 1.5B",
+        etiket="IOBOR Mikro",
         repo="Qwen/Qwen2.5-1.5B-Instruct-GGUF",
         disk=1.1,
         bellek={"cuda": 0.0, "mps": 2.5, "cpu": 2.2, "hybrid": 2.2},
     ),
     dict(
         ad="tohum",
-        etiket="IOBOR Tohum 0.5B",
+        etiket="IOBOR Tohum",
         repo="Qwen/Qwen2.5-0.5B-Instruct-GGUF",
         disk=0.4,
         bellek={"cuda": 0.0, "mps": 0.0, "cpu": 0.0, "hybrid": 0.0},
