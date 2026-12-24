@@ -375,10 +375,10 @@ def yardim():
 
 
 COK_DILLI = {  # sohbet dillerindeki başarı
-    "orion": "★★★ excellent", "atlas": "★★★ excellent", "vega": "★★☆ very good", "lyra": "★★☆ good",
-    "astra": "★★☆ good", "comet": "★★☆ good", "sirius": "★★☆ good", "pulsar": "★☆☆ basic",
-    "anka": "Turkish-focused", "toros": "Turkish-focused", "marmara": "Turkish-focused", "kodex": "code · basic",
-    "kodex_mini": "code · basic", "mikro": "★☆☆ basic", "tohum": "weak",
+    "gemma4_26b": "★★★ excellent", "gemma4_12b": "★★★ excellent", "gemma4_e4b": "★★☆ very good", "gemma4_e2b": "★★☆ good",
+    "gemma": "★★☆ good", "qwen3_4b": "★★☆ good", "qwen7b": "★★☆ good", "qwen3b": "★☆☆ basic",
+    "trendyol8b": "Turkish-focused", "cosmos9b": "Turkish-focused", "tr_asistan3b": "Turkish-focused", "coder7b": "code · basic",
+    "coder3b": "code · basic", "qwen1b": "★☆☆ basic", "qwen05b": "weak",
 }
 
 
@@ -395,7 +395,7 @@ def _model_tablo(aktif_ad):
         durum = "[green]✓ active[/green]" if m["ad"] == aktif_ad else "[cyan]downloaded[/cyan]" if var else "[grey50]available[/grey50]"
         t.add_row(m["ad"], m["etiket"], f"{m['disk']:.1f} GB", COK_DILLI.get(m["ad"], "?"), durum)
     console.print(t)
-    console.print("[grey50]Switch: /model pick  ·  /model vega  ·  local file: /model C:\\path\\model.gguf  ·  search: /model search <word>[/grey50]")
+    console.print("[grey50]Switch: /model pick  ·  /model gemma4_e4b  ·  local file: /model C:\\path\\model.gguf  ·  search: /model search <word>[/grey50]")
 
 
 def model_ara(kelime):
@@ -478,7 +478,7 @@ def olc(motor, model_ad):
     t.add_row("Speed", f"{motor.hiz or hiz:.1f} tok/s")
     console.print(t)
     if cd_dogru < len(CD_TEST) - 1:
-        console.print("This model is weak in some languages. Best for many languages: /model vega (or atlas if your PC can run it).", markup=False)
+        console.print("This model is weak in some languages. Best for many languages: /model gemma4_e4b (or gemma4_12b if your PC can run it).", markup=False)
     if (motor.hiz or hiz) < 6:
         console.print("This model is heavy for this PC. Lighter: /model pick", markup=False)
     elif (motor.hiz or hiz) > 25 and dogru < len(TR_TEST):
@@ -1069,7 +1069,7 @@ def iskelet_listesi():
     console.print('[grey50]Usage: /new fastapi desktop/task-api Task API   ·   or just ask: "make a React task app on my desktop"[/grey50]')
 
 
-KUCUK = ("tohum", "mikro")
+KUCUK = ("qwen05b", "qwen1b")
 
 
 def _yukleme_ciktisini_ac():

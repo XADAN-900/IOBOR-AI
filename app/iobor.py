@@ -1,5 +1,5 @@
 """IOBOR AI tek giriş noktası: kurulum (ilk sefer) -> temizlik -> sohbet.
-Kullanım: IOBOR.bat  |  IOBOR.bat --model comet  |  IOBOR.bat --yeniden  |  ./IOBOR.sh"""
+Kullanım: IOBOR.bat  |  IOBOR.bat --model qwen3_4b  |  IOBOR.bat --yeniden  |  ./IOBOR.sh"""
 import os
 import re
 import sys
